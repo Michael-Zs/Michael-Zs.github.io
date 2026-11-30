@@ -39,6 +39,8 @@ pi05？
 强化学习后训练？
 RSI？这只是一个harness？
 
+使用Viser来做可视化
+
 # 算法
 - [ ] rl, actor critic
 - [ ] flow matching
