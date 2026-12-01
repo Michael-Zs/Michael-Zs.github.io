@@ -48,3 +48,9 @@ uv add -r requirements.txt
 ```bash
 pip freeze > requirements.txt
 ```
+
+# classmethod
+它将方法声明为类方法：可以直接通过类调用，不需要先创建实例。
+Python 会自动把调用它的类作为第一个参数传入，也就是 cls。
+cls 是什么？
+cls 是 “class” 的缩写，是约定俗成的参数名，类似实例方法中的 self
