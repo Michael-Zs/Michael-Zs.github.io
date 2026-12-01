@@ -63,3 +63,15 @@ RSI？这只是一个harness？
 - [ ] cot
 # 教程
 minimind
+
+
+----
+夹爪用01，如果离散，token会跳变？bin？state连续，但是action离散
+使用jax，效果更好（这也是为什么使用openpi（openpi有两个实现
+step开大一点，不要太少，至少1000步
+epoch可以跑500？
+
+数据集问题？为什么五分钟，30fps，只有3000条数据？
+使用ee pose，数据量要比joint angle大，因为pi05主要基于joint angle来预训练
+
+batch size 32 step 10000
