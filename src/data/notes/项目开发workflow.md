@@ -69,6 +69,7 @@ vim.keymap.set({ "n", "x" }, "<leader>ps", "<Cmd>!just sync<CR>", { noremap = tr
 vim.keymap.set("n", "<leader>ps", function()
 	vim.cmd("split | terminal just sync")
 	vim.keymap.set("n", "<CR>", "<Cmd>bwipeout<CR>", { buffer = true })
+	vim.cmd("startinsert") -- 可选择是否进入insert模式
 end, { desc = "Sync" })
 
 ```
