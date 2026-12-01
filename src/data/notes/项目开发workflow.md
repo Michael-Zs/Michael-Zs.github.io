@@ -63,6 +63,16 @@ setup_lerobot_keymap()
 ```
 > 也可以考虑使用`.nvim.lua`，自定义`filetype`并使用`autocmd`来完成更灵活的配置
 
+```lua
+vim.keymap.set({ "n", "x" }, "<leader>ps", "<Cmd>!just sync<CR>", { noremap = true, silent = true, desc = "Sync" })
+
+vim.keymap.set("n", "<leader>ps", function()
+	vim.cmd("split | terminal just sync")
+	vim.keymap.set("n", "<CR>", "<Cmd>bwipeout<CR>", { buffer = true })
+end, { desc = "Sync" })
+
+```
+
 # 快捷键配置
 可以约定使用`<leader>p`作为项目快捷键，并且给`which-key`配置分组
 
@@ -91,6 +101,9 @@ tail -n 80 run.log | kitten clipboard
 kitten clipboard -g > test.txt
 kitten clipboard -g test.png
 kitten transfer circle_yaw_slerp.png Downloads/ # Downloads/表示下载到本地家目录
+
+# screenpipe
+分析屏幕使用的小工具，结合agent
 
 # mac工具
 aerospace窗口管理
