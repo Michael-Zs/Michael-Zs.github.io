@@ -73,6 +73,34 @@ vim.keymap.set("n", "<leader>ps", function()
 	vim.cmd("startinsert") -- 可选择是否进入insert模式
 end, { desc = "Sync" })
 
+local justfile = vim.fn.expand("<sfile>:p:h") .. "/.justfile"
+
+```
+
+
+```lua
+local root = vim.fs.dirname(debug.getinfo(1, "S").source:sub(2))
+local justfile = vim.fs.joinpath(root, ".justfile")
+
+local function map_just(key, recipe, interactive)
+	vim.keymap.set("n", key, function()
+		vim.cmd("split | terminal just --justfile " .. vim.fn.shellescape(justfile) .. " " .. recipe)
+		vim.bo.buflisted = false
+
+		for _, close_key in ipairs({ "q", "<CR>" }) do
+			vim.keymap.set("n", close_key, "<Cmd>bwipeout<CR>", { buffer = true })
+		end
+
+		if interactive then
+			vim.cmd("startinsert")
+		end
+	end, { desc = "just " .. recipe })
+end
+
+map_just("<leader>ps", "sync")
+map_just("<leader>pd", "diff")
+map_just("<leader>ph", "ssh", true)
+map_just("<leader>ppd", "deg", true)
 ```
 
 # 快捷键配置
