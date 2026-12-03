@@ -75,3 +75,18 @@ epoch可以跑500？
 使用ee pose，数据量要比joint angle大，因为pi05主要基于joint angle来预训练
 
 batch size 32 step 10000
+
+prompt用英文
+推理和动作有延迟
+
+----
+wam
+因果注意力
+cosmos
+wa0
+
+----
+在训练的时候看loss， tensorboard。。。
+flowmatching的loss不可靠，降低后平台期的不同点，效果也不一样
+要使用开环测试，eval一下
+每隔一段时间保存一个ckpt
